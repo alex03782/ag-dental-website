@@ -204,3 +204,222 @@
   /* year */
   $$("[data-year]").forEach(function(el){ el.textContent = new Date().getFullYear(); });
 })();
+
+/* ===== Dynamic layer (v3) ===== */
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* scroll progress + back-to-top ring */
+  var bar = document.createElement("div"); bar.className = "scroll-prog"; document.body.appendChild(bar);
+  var top = document.createElement("button"); top.className = "totop"; top.setAttribute("aria-label", "Back to top");
+  top.innerHTML = '<svg viewBox="0 0 52 52"><circle class="trk" cx="26" cy="26" r="24"/><circle class="val" cx="26" cy="26" r="24"/></svg><b>↑</b>';
+  document.body.appendChild(top);
+  var ring = $(".val", top);
+  top.addEventListener("click", function(){ window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"}); });
+  var ticking = false;
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - innerHeight, p = h > 0 ? Math.min(scrollY / h, 1) : 0;
+    bar.style.transform = "scaleX(" + p + ")";
+    ring.style.strokeDashoffset = 150.8 * (1 - p);
+    top.classList.toggle("on", scrollY > 600);
+    ticking = false;
+  }
+  addEventListener("scroll", function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  onScroll();
+
+  /* live open / closed status (clinic time, IST) */
+  function ist(){ var d = new Date(); return new Date(d.getTime() + (d.getTimezoneOffset() + 330) * 60000); }
+  function status(){
+    var t = ist(), day = t.getDay(), m = t.getHours() * 60 + t.getMinutes(), open = 600, close = 1200;
+    if(day !== 0 && m >= open && m < close){
+      var left = close - m;
+      return {open:true, text: left <= 60 ? "Open now · closes in " + left + " min" : "Open now · until 8 PM"};
+    }
+    var next = (day === 6 && m >= close) || day === 0 ? "Monday 10 AM" : (m < open && day !== 0 ? "today 10 AM" : "tomorrow 10 AM");
+    if(day === 0) return {open:false, text:"Sunday: by appointment · opens " + next};
+    return {open:false, text:"Closed now · opens " + next};
+  }
+  function paint(){
+    var s = status();
+    $$("[data-open]").forEach(function(el){
+      el.classList.toggle("closed", !s.open);
+      if(el.classList.contains("live-chip")) el.innerHTML = "<i></i>" + s.text;
+      else el.textContent = s.text + " ·";
+    });
+  }
+  paint(); setInterval(paint, 30000);
+
+  /* rotating headline word */
+  $$(".rot[data-words]").forEach(function(el){
+    if(reduce) return;
+    var w = el.dataset.words.split("|"), i = 0;
+    setInterval(function(){
+      el.classList.add("out");
+      setTimeout(function(){ i = (i + 1) % w.length; el.textContent = w[i]; el.classList.remove("out"); }, 350);
+    }, 2600);
+  });
+
+  /* rotating topbar promo */
+  $$("[data-rotate]").forEach(function(el){
+    var w = el.dataset.rotate.split("|"), i = 0;
+    el.innerHTML = w[0];
+    if(reduce) return;
+    setInterval(function(){
+      el.classList.add("out");
+      setTimeout(function(){ i = (i + 1) % w.length; el.innerHTML = w[i]; el.classList.remove("out"); }, 400);
+    }, 4200);
+  });
+
+  /* varied reveal directions in two-column layouts */
+  $$(".grid-2").forEach(function(g){
+    var kids = $$(":scope > .reveal", g);
+    if(kids[0]) kids[0].classList.add("from-l");
+    if(kids[1]) kids[1].classList.add("from-r");
+  });
+  $$(".stat, .est").forEach(function(el){ if(el.classList.contains("reveal")) el.classList.add("zoom"); });
+
+  /* hero: sparkles + floating tooth particles + cursor parallax */
+  var hero = $(".hero, .phero");
+  if(hero && !reduce){
+    var tooth = '<svg width="S" height="S" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5.5C10.5 4 9 3.5 7.5 3.5 5 3.5 3.5 5.5 3.5 8c0 2 .8 3.3 1.3 5 .6 2 .6 7.5 2.7 7.5 2 0 1.5-5 3-6.5h3c1.5 1.5 1 6.5 3 6.5 2.1 0 2.1-5.5 2.7-7.5.5-1.7 1.3-3 1.3-5 0-2.5-1.5-4.5-4-4.5-1.5 0-3 .5-4.5 2z"/></svg>';
+    if(getComputedStyle(hero).position === "static") hero.style.position = "relative";
+    hero.style.overflow = "hidden";
+    for(var k = 0; k < 9; k++){
+      var p = document.createElement("span"), sz = 14 + Math.round(Math.random() * 22);
+      p.className = "ptc"; p.innerHTML = tooth.replace(/S/g, sz);
+      p.style.left = (Math.random() * 100) + "%"; p.style.bottom = (-40 - Math.random() * 60) + "px";
+      p.style.animationDuration = (14 + Math.random() * 14) + "s"; p.style.animationDelay = (-Math.random() * 20) + "s";
+      hero.insertBefore(p, hero.firstChild);
+    }
+    var panel = $(".hero-art .panel");
+    if(panel){
+      [[12,18],[78,12],[88,60],[20,70]].forEach(function(xy, j){
+        var s = document.createElement("span"); s.className = "sparkle"; s.style.left = xy[0] + "%"; s.style.top = xy[1] + "%"; s.style.animationDelay = (j * .8) + "s"; panel.appendChild(s);
+      });
+      if(fine){
+        hero.addEventListener("mousemove", function(e){
+          var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          panel.style.transform = "perspective(900px) rotateY(" + (x * 10) + "deg) rotateX(" + (-y * 8) + "deg)";
+        });
+        hero.addEventListener("mouseleave", function(){ panel.style.transform = ""; });
+      }
+    }
+  }
+
+  /* 3D tilt + glare on cards */
+  if(fine && !reduce){
+    $$(".pillar, .card, .stat").forEach(function(c){
+      c.classList.add("tilt");
+      var g = document.createElement("span"); g.className = "glare"; c.appendChild(g);
+      c.addEventListener("mousemove", function(e){
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.transform = "perspective(800px) rotateY(" + ((x - .5) * 8) + "deg) rotateX(" + ((.5 - y) * 8) + "deg) translateY(-4px)";
+        c.style.setProperty("--gx", (x * 100) + "%"); c.style.setProperty("--gy", (y * 100) + "%");
+      });
+      c.addEventListener("mouseleave", function(){ c.style.transform = ""; });
+    });
+    /* magnetic buttons */
+    $$(".btn-primary, .btn-wa").forEach(function(b){
+      b.addEventListener("mousemove", function(e){
+        var r = b.getBoundingClientRect();
+        b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * .18) + "px," + ((e.clientY - r.top - r.height / 2) * .25) + "px)";
+      });
+      b.addEventListener("mouseleave", function(){ b.style.transform = ""; });
+    });
+    /* spotlight on navy sections */
+    $$(".bg-navy").forEach(function(s){
+      s.addEventListener("mousemove", function(e){
+        var r = s.getBoundingClientRect();
+        s.style.setProperty("--mx", (e.clientX - r.left) + "px"); s.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+  }
+
+  /* ripple on every button click */
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest(".btn");
+    if(!b || reduce) return;
+    var r = b.getBoundingClientRect(), d = Math.max(r.width, r.height), s = document.createElement("span");
+    s.className = "rip"; s.style.width = s.style.height = d + "px";
+    s.style.left = (e.clientX - r.left - d / 2) + "px"; s.style.top = (e.clientY - r.top - d / 2) + "px";
+    b.appendChild(s); setTimeout(function(){ s.remove(); }, 650);
+  });
+
+  /* slide-in implant offer card, once per visit, after 45% scroll or 25 s */
+  var seen = false; try { seen = sessionStorage.getItem("agOffer") === "1"; } catch(e) {}
+  if(!seen && !/\/(contact|thank-you)\//.test(location.pathname)){
+    var pop = document.createElement("aside"); pop.className = "offer-pop"; pop.setAttribute("aria-label", "Implant offer");
+    pop.innerHTML = '<button class="x" aria-label="Close">×</button><span class="eyebrow" style="color:#ffb38f;margin-bottom:6px">Missing a tooth?</span><h4>Dental implants from</h4><div class="big">₹13,500</div><p>Per implant, placed by our periodontist-implantologist. Your exact quote is given in writing after an X-ray.</p><div class="btn-row" style="margin-top:0"><a class="btn btn-primary btn-sm" href="/contact/?t=Dental%20Implant">Book a consultation</a><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' + window.waLink("Hi AG Dental, I saw the implant offer from ₹13,500 on your website and would like to book a consultation.") + '">WhatsApp</a></div>';
+    document.body.appendChild(pop);
+    var shown = false;
+    var show = function(){ if(shown) return; shown = true; pop.classList.add("on"); try { sessionStorage.setItem("agOffer", "1"); } catch(e) {} };
+    $(".x", pop).addEventListener("click", function(){ pop.classList.remove("on"); });
+    addEventListener("scroll", function(){ var h = document.documentElement.scrollHeight - innerHeight; if(h > 0 && scrollY / h > .45) show(); }, {passive:true});
+    setTimeout(show, 25000);
+  }
+})();
+
+/* ===== Hero price slider ===== */
+(function(){
+  "use strict";
+  var root = document.querySelector("[data-hslider]"); if(!root) return;
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var track = root.querySelector(".hs-track"), slides = $$(".hslide", root), tabs = $$(".hs-tabs button", root);
+  var DUR = 7000, cur = -1, timer = null, paused = false, anim = null;
+  root.style.setProperty("--dur", DUR / 1000 + "s");
+
+  function aligner(slide){
+    var g = $$(".tooth-r", slide), m = slide.querySelector(".al-m"), st = slide.querySelector(".al-s"), bar = slide.querySelector(".al-bar i"), t0 = null, T = 4200;
+    var labels = [[0,"Before treatment"],[.2,"Teeth start moving"],[.55,"Visibly straighter"],[.9,"Straight — retainers keep it there"]];
+    function frame(t){ if(!t0) t0 = t; var p = Math.min((t - t0) / T, 1), e = p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2)/2, k = 1 - e;
+      g.forEach(function(el){ var d = el.dataset; el.setAttribute("transform", "translate(" + (d.dx*k) + " " + (d.dy*k) + ") rotate(" + (d.r*k) + " " + d.cx + " " + d.cy + ")"); });
+      m.textContent = "Month " + Math.round(e * 12); bar.style.width = (e * 100) + "%";
+      var l = labels[0][1]; labels.forEach(function(x){ if(e >= x[0]) l = x[1]; }); st.textContent = l;
+      if(p < 1) anim = requestAnimationFrame(frame); }
+    cancelAnimationFrame(anim); anim = requestAnimationFrame(frame);
+  }
+  var rctTimer = null;
+  function rct(slide){
+    var svg = slide.querySelector("svg"), li = $$(".rc-steps li", slide), s = 0;
+    function go(k){ svg.setAttribute("data-s", k); li.forEach(function(x, j){ x.classList.toggle("on", j === k); }); }
+    clearInterval(rctTimer); go(0);
+    rctTimer = setInterval(function(){ s++; if(s > 5){ clearInterval(rctTimer); return; } go(s); }, 950);
+  }
+  function activate(i){
+    if(i === cur) return; cur = i;
+    slides.forEach(function(s, j){ s.classList.toggle("on", j === i); s.setAttribute("aria-hidden", j === i ? "false" : "true");
+      $$("a,button", s).forEach(function(el){ el.tabIndex = j === i ? 0 : -1; }); });
+    tabs.forEach(function(t, j){ t.classList.toggle("on", j === i); t.setAttribute("aria-selected", j === i);
+      var bar = t.querySelector("i"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; });
+    var s = slides[i];
+    if(s.querySelector(".al-art")) aligner(s);
+    if(s.querySelector(".rc-art")) rct(s);
+    schedule();
+  }
+  function go(i){ i = (i + slides.length) % slides.length; track.scrollTo({left: slides[i].offsetLeft - track.offsetLeft, behavior: reduce ? "auto" : "smooth"}); activate(i); }
+  function schedule(){ clearTimeout(timer); if(reduce || paused) return; timer = setTimeout(function(){ go(cur + 1); }, DUR); }
+  function pause(p){ paused = p; root.classList.toggle("paused", p); if(p) clearTimeout(timer); else schedule(); }
+
+  tabs.forEach(function(t){ t.addEventListener("click", function(){ go(parseInt(t.dataset.go, 10)); }); });
+  root.querySelector(".prev").addEventListener("click", function(){ go(cur - 1); });
+  root.querySelector(".next").addEventListener("click", function(){ go(cur + 1); });
+  track.addEventListener("keydown", function(e){ if(e.key === "ArrowRight"){ e.preventDefault(); go(cur + 1); } if(e.key === "ArrowLeft"){ e.preventDefault(); go(cur - 1); } });
+  root.addEventListener("keydown", function(e){ if(e.target.closest(".hs-tabs") && (e.key === "ArrowRight" || e.key === "ArrowLeft")){ e.preventDefault(); go(cur + (e.key === "ArrowRight" ? 1 : -1)); tabs[cur].focus(); } });
+  /* swipe / manual scroll sync */
+  var st = null;
+  track.addEventListener("scroll", function(){ clearTimeout(st); st = setTimeout(function(){
+    var i = Math.round(track.scrollLeft / track.clientWidth); if(i !== cur) activate(i); }, 120); }, {passive:true});
+  root.addEventListener("mouseenter", function(){ pause(true); });
+  root.addEventListener("mouseleave", function(){ pause(false); });
+  root.addEventListener("focusin", function(){ pause(true); });
+  root.addEventListener("focusout", function(e){ if(!root.contains(e.relatedTarget)) pause(false); });
+  track.addEventListener("touchstart", function(){ pause(true); setTimeout(function(){ pause(false); }, 9000); }, {passive:true});
+  document.addEventListener("visibilitychange", function(){ if(document.hidden) clearTimeout(timer); else schedule(); });
+  addEventListener("resize", function(){ track.scrollLeft = slides[cur].offsetLeft - track.offsetLeft; });
+  activate(0);
+})();

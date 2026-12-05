@@ -51,10 +51,10 @@ def implant_svg(idattr=""):
 <linearGradient id="cr" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f4f7fa"/><stop offset="1" stop-color="#dfe7ee"/></linearGradient></defs>
 <rect x="0" y="245" width="400" height="215" rx="0" fill="#f3e6cc"/>{dots}
 <path d="M0 222 Q95 192 168 222 L232 222 Q305 192 400 222 L400 262 L0 262Z" fill="#f2a7a2"/>
-<path d="M172 246 L228 246 L222 400 Q200 446 178 400 Z" fill="url(#ti)"/>{threads}
-<path d="M164 196 L236 196 L226 250 L174 250Z" fill="#b9c4ce"/>
-<path d="M112 205 C98 145 104 72 140 52 C170 36 186 56 200 56 C214 56 230 36 260 52 C296 72 302 145 288 205 Q200 222 112 205Z" fill="url(#cr)" stroke="#cdd8e2" stroke-width="3"/>
-<path d="M140 80 C150 70 165 70 170 80" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".9"/>
+<g class="pc-screw"><path d="M172 246 L228 246 L222 400 Q200 446 178 400 Z" fill="url(#ti)"/>{threads}</g>
+<path class="pc-abut" d="M164 196 L236 196 L226 250 L174 250Z" fill="#b9c4ce"/>
+<g class="pc-crown"><path d="M112 205 C98 145 104 72 140 52 C170 36 186 56 200 56 C214 56 230 36 260 52 C296 72 302 145 288 205 Q200 222 112 205Z" fill="url(#cr)" stroke="#cdd8e2" stroke-width="3"/>
+<path d="M140 80 C150 70 165 70 170 80" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".9"/></g>
 </svg>'''
 
 def rct_svg():
@@ -138,7 +138,7 @@ def head(title, desc, path, schema):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 {ga}{blocks}
 </head>
 <body>
@@ -153,11 +153,11 @@ def header(active):
             items.append(f'<li><a href="{href}"{cur}>{label}</a><div class="drop">{drop}</div></li>')
         else:
             items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
-    return f'''<div class="topbar"><div class="wrap"><span class="promo">Dental implants from <b>₹13,500</b> · Painless root canal from <b>₹3,999</b></span><span>{HOURS} · <a href="tel:{TEL}">{PHONE}</a></span></div></div>
+    return f'''<div class="topbar"><div class="wrap"><span class="promo" data-rotate="Dental implants from <b>₹13,500</b> per tooth|Painless root canal from <b>₹3,999</b>, often in one sitting|Certified <b>Invisalign®</b> provider · aligners from <b>₹99,999</b>|EMI available on implants and aligners">Dental implants from <b>₹13,500</b> · Painless root canal from <b>₹3,999</b></span><span><span class="live-status" data-open></span>{HOURS} · <a href="tel:{TEL}">{PHONE}</a></span></div></div>
 <header class="site"><div class="wrap nav">
 <a class="logo" href="/" aria-label="AG Dental home">{LOGO_SVG}<span><b>AG Dental</b><small>Miyapur · Hyderabad</small></span></a>
 <nav aria-label="Main"><ul class="menu">{''.join(items)}<li><a href="/contact/">Contact</a></li></ul></nav>
-<div class="nav-cta"><a class="btn btn-ghost btn-sm" href="tel:{TEL}">Call us</a><a class="btn btn-primary btn-sm" href="/contact/">Book a visit</a><button class="burger" aria-label="Open menu" aria-expanded="false"><span></span></button></div>
+<div class="nav-cta"><a class="btn-ico call" href="tel:{TEL}" aria-label="Call AG Dental">{ICON["phone"]}<span>Call</span></a><a class="btn-ico wa" href="{wa("Hi AG Dental, I would like to book an appointment.")}" target="_blank" rel="noopener" aria-label="WhatsApp AG Dental">{ICON["wa"]}<span>WhatsApp</span></a><a class="btn btn-primary btn-sm" href="/contact/">Book a visit</a><button class="burger" aria-label="Open menu" aria-expanded="false"><span></span></button></div>
 </div></header>
 <main id="main">'''
 
@@ -175,7 +175,7 @@ def footer():
 </div></footer>
 <div class="mbar"><a class="c" href="tel:{TEL}">{ICON['phone']}Call</a><a class="w" href="{wa("Hi AG Dental, I'd like to book an appointment.")}" target="_blank" rel="noopener">{ICON['wa']}WhatsApp</a><a class="b" href="/contact/">{ICON['cal']}Book visit</a></div>
 <a class="fab" href="{wa("Hi AG Dental, I'd like to book an appointment.")}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{ICON['wa']}</a>
-<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 </body></html>'''
 
 def crumbs(trail):

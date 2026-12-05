@@ -1,0 +1,537 @@
+services:
+  - type: web
+    name: ag-dental-miyapur
+    runtime: static
+    buildCommand: echo static
+    staticPublishPath: ./site
+    pullRequestPreviewsEnabled: false
+    domains:
+      - aghc.co.in
+      - www.aghc.co.in
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+    routes:
+      - type: redirect
+        source: /dental-implants-miyapur.html
+        destination: "/dental-implants/"
+      - type: redirect
+        source: /full-mouth-dental-implants-hyderabad.html
+        destination: "/dental-implants/full-mouth/"
+      - type: redirect
+        source: /dental-implant-cost-hyderabad.html
+        destination: "/dental-implants/cost/"
+      - type: redirect
+        source: /single-tooth-implant-hyderabad.html
+        destination: "/dental-implants/"
+      - type: redirect
+        source: /best-dental-implant-clinic-hyderabad.html
+        destination: "/dental-implants/"
+      - type: redirect
+        source: /tooth-implant-near-me.html
+        destination: "/dental-implants/"
+      - type: redirect
+        source: /painless-dental-implants-hyderabad.html
+        destination: "/dental-implants/"
+      - type: redirect
+        source: /missing-tooth-replacement-hyderabad.html
+        destination: "/dental-implants/implant-vs-bridge-vs-denture/"
+      - type: redirect
+        source: /how-long-do-dental-implants-last.html
+        destination: "/dental-implants/"
+      - type: redirect
+        source: /questions-to-ask-before-dental-implant.html
+        destination: "/dental-implants/cost/"
+      - type: redirect
+        source: /dental-implant-aftercare-tips.html
+        destination: "/dental-implants/aftercare/"
+      - type: redirect
+        source: /root-canal-treatment-miyapur.html
+        destination: "/root-canal-treatment/"
+      - type: redirect
+        source: /root-canal-cost-hyderabad.html
+        destination: "/root-canal-treatment/cost/"
+      - type: redirect
+        source: /how-much-does-root-canal-cost-in-india.html
+        destination: "/root-canal-treatment/cost/"
+      - type: redirect
+        source: /painless-root-canal-near-me.html
+        destination: "/root-canal-treatment/"
+      - type: redirect
+        source: /rct-treatment-hyderabad.html
+        destination: "/root-canal-treatment/"
+      - type: redirect
+        source: /root-canal-specialist-miyapur.html
+        destination: "/root-canal-treatment/"
+      - type: redirect
+        source: /root-canal-aftercare-tips.html
+        destination: "/root-canal-treatment/aftercare/"
+      - type: redirect
+        source: /tooth-pain-treatment-hyderabad.html
+        destination: "/root-canal-treatment/do-i-need-a-root-canal/"
+      - type: redirect
+        source: /tooth-pain-relief.html
+        destination: "/root-canal-treatment/do-i-need-a-root-canal/"
+      - type: redirect
+        source: /tooth-pain-home-remedy.html
+        destination: "/root-canal-treatment/do-i-need-a-root-canal/"
+      - type: redirect
+        source: /tooth-infection-treatment.html
+        destination: "/root-canal-treatment/do-i-need-a-root-canal/"
+      - type: redirect
+        source: /how-to-stop-tooth-pain-at-night.html
+        destination: "/root-canal-treatment/do-i-need-a-root-canal/"
+      - type: redirect
+        source: /when-to-see-a-dentist-for-tooth-pain.html
+        destination: "/root-canal-treatment/do-i-need-a-root-canal/"
+      - type: redirect
+        source: /sensitive-teeth-treatment.html
+        destination: "/root-canal-treatment/do-i-need-a-root-canal/"
+      - type: redirect
+        source: /broken-tooth-treatment.html
+        destination: "/root-canal-treatment/"
+      - type: redirect
+        source: /wisdom-tooth-pain-relief.html
+        destination: "/root-canal-treatment/do-i-need-a-root-canal/"
+      - type: redirect
+        source: /invisalign-clear-aligners-hyderabad.html
+        destination: "/clear-aligners/"
+      - type: redirect
+        source: /clear-aligners-cost-hyderabad.html
+        destination: "/clear-aligners/cost/"
+      - type: redirect
+        source: /invisalign-provider-miyapur.html
+        destination: "/clear-aligners/"
+      - type: redirect
+        source: /teeth-straightening-without-braces-hyderabad.html
+        destination: "/clear-aligners/"
+      - type: redirect
+        source: /invisalign-near-me.html
+        destination: "/clear-aligners/"
+      - type: redirect
+        source: /aligners-for-crooked-teeth-hyderabad.html
+        destination: "/clear-aligners/"
+      - type: redirect
+        source: /orthodontist-braces-miyapur.html
+        destination: "/clear-aligners/aligners-vs-braces/"
+      - type: redirect
+        source: /orthodontist-near-me.html
+        destination: "/clear-aligners/"
+      - type: redirect
+        source: /braces-cost-india.html
+        destination: "/clear-aligners/aligners-vs-braces/"
+      - type: redirect
+        source: /ceramic-braces-vs-metal-braces.html
+        destination: "/clear-aligners/aligners-vs-braces/"
+      - type: redirect
+        source: /invisalign-vs-braces.html
+        destination: "/clear-aligners/aligners-vs-braces/"
+      - type: redirect
+        source: /gap-between-teeth-treatment.html
+        destination: "/clear-aligners/"
+      - type: redirect
+        source: /why-are-my-teeth-crooked.html
+        destination: "/clear-aligners/"
+      - type: redirect
+        source: /dental-bridges-crowns-miyapur.html
+        destination: "/other-treatments/#bridges"
+      - type: redirect
+        source: /tooth-crown-miyapur.html
+        destination: "/other-treatments/#bridges"
+      - type: redirect
+        source: /full-mouth-dentures-hyderabad.html
+        destination: "/other-treatments/#dentures"
+      - type: redirect
+        source: /denture-clinic-near-me.html
+        destination: "/other-treatments/#dentures"
+      - type: redirect
+        source: /scaling-polishing-teeth-cleaning-miyapur.html
+        destination: "/other-treatments/#cleaning"
+      - type: redirect
+        source: /yellow-teeth-removal.html
+        destination: "/other-treatments/#cleaning"
+      - type: redirect
+        source: /bad-breath-treatment.html
+        destination: "/other-treatments/#cleaning"
+      - type: redirect
+        source: /tooth-filling-cavity-treatment-hyderabad.html
+        destination: "/other-treatments/#fillings"
+      - type: redirect
+        source: /what-causes-tooth-decay.html
+        destination: "/other-treatments/#fillings"
+      - type: redirect
+        source: /baby-teeth-cavity-treatment.html
+        destination: "/other-treatments/#kids"
+      - type: redirect
+        source: /laser-gum-treatment-flap-surgery-miyapur.html
+        destination: "/other-treatments/#gums"
+      - type: redirect
+        source: /laser-gum-treatment-hyderabad.html
+        destination: "/other-treatments/#gums"
+      - type: redirect
+        source: /flap-surgery-cost-miyapur.html
+        destination: "/other-treatments/#gums"
+      - type: redirect
+        source: /bleeding-gums-treatment-near-me.html
+        destination: "/other-treatments/#gums"
+      - type: redirect
+        source: /gum-bleeding-causes.html
+        destination: "/other-treatments/#gums"
+      - type: redirect
+        source: /swollen-gums-treatment.html
+        destination: "/other-treatments/#gums"
+      - type: redirect
+        source: /periodontist-gum-specialist-miyapur.html
+        destination: "/other-treatments/#gums"
+      - type: redirect
+        source: /molar-tooth-extraction-miyapur.html
+        destination: "/other-treatments/#extraction"
+      - type: redirect
+        source: /wisdom-tooth-removal.html
+        destination: "/other-treatments/#extraction"
+      - type: redirect
+        source: /food-to-avoid-after-tooth-extraction.html
+        destination: "/other-treatments/#extraction"
+      - type: redirect
+        source: /pediatric-dentist-miyapur.html
+        destination: "/other-treatments/#kids"
+      - type: redirect
+        source: /childrens-dentist-near-me.html
+        destination: "/other-treatments/#kids"
+      - type: redirect
+        source: /first-dental-visit-what-to-expect.html
+        destination: "/about/"
+      - type: redirect
+        source: /best-dentist-miyapur.html
+        destination: "/about/"
+      - type: redirect
+        source: /ag-dental-miyapur.html
+        destination: "/about/"
+      - type: redirect
+        source: /ag-healthcare-services.html
+        destination: "/about/"
+      - type: redirect
+        source: /how-to-choose-a-dentist.html
+        destination: "/about/"
+      - type: redirect
+        source: /all-treatments.html
+        destination: "/pricing/"
+      - type: redirect
+        source: /dental-checkup-cost.html
+        destination: "/pricing/"
+      - type: redirect
+        source: /affordable-dental-clinic-miyapur.html
+        destination: "/pricing/"
+      - type: redirect
+        source: /dental-clinic-emi-payment-plans-miyapur.html
+        destination: "/pricing/"
+      - type: redirect
+        source: /dental-clinic-open-sunday-miyapur.html
+        destination: "/contact/"
+      - type: redirect
+        source: /dental-xray-near-me.html
+        destination: "/other-treatments/"
+      - type: redirect
+        source: /jaw-pain-treatment.html
+        destination: "/other-treatments/"
+      - type: redirect
+        source: /teeth-grinding-bruxism-treatment.html
+        destination: "/other-treatments/"
+      - type: redirect
+        source: /mouth-ulcer-treatment.html
+        destination: "/other-treatments/"
+      - type: redirect
+        source: /tooth-knocked-out-what-to-do.html
+        destination: "/contact/"
+      - type: redirect
+        source: /dentist-near-me-miyapur.html
+        destination: "/"
+      - type: redirect
+        source: /dental-clinic-near-me-miyapur.html
+        destination: "/"
+      - type: redirect
+        source: /dental-clinic-near-icici-bank-miyapur.html
+        destination: "/contact/"
+      - type: redirect
+        source: /dentist-mayuri-nagar.html
+        destination: "/"
+      - type: redirect
+        source: /dentist-in-bachupally.html
+        destination: "/"
+      - type: redirect
+        source: /dentist-in-chandanagar.html
+        destination: "/"
+      - type: redirect
+        source: /dentist-in-kondapur.html
+        destination: "/"
+      - type: redirect
+        source: /dentist-in-nizampet.html
+        destination: "/"
+      - type: redirect
+        source: /dentist-in-kphb.html
+        destination: "/"
+      - type: redirect
+        source: /dental-implants-miyapur
+        destination: "/dental-implants/"
+      - type: redirect
+        source: /full-mouth-dental-implants-hyderabad
+        destination: "/dental-implants/full-mouth/"
+      - type: redirect
+        source: /dental-implant-cost-hyderabad
+        destination: "/dental-implants/cost/"
+      - type: redirect
+        source: /single-tooth-implant-hyderabad
+        destination: "/dental-implants/"
+      - type: redirect
+        source: /best-dental-implant-clinic-hyderabad
+        destination: "/dental-implants/"
+      - type: redirect
+        source: /tooth-implant-near-me
+        destination: "/dental-implants/"
+      - type: redirect
+        source: /painless-dental-implants-hyderabad
+        destination: "/dental-implants/"
+      - type: redirect
+        source: /missing-tooth-replacement-hyderabad
+        destination: "/dental-implants/implant-vs-bridge-vs-denture/"
+      - type: redirect
+        source: /how-long-do-dental-implants-last
+        destination: "/dental-implants/"
+      - type: redirect
+        source: /questions-to-ask-before-dental-implant
+        destination: "/dental-implants/cost/"
+      - type: redirect
+        source: /dental-implant-aftercare-tips
+        destination: "/dental-implants/aftercare/"
+      - type: redirect
+        source: /root-canal-treatment-miyapur
+        destination: "/root-canal-treatment/"
+      - type: redirect
+        source: /root-canal-cost-hyderabad
+        destination: "/root-canal-treatment/cost/"
+      - type: redirect
+        source: /how-much-does-root-canal-cost-in-india
+        destination: "/root-canal-treatment/cost/"
+      - type: redirect
+        source: /painless-root-canal-near-me
+        destination: "/root-canal-treatment/"
+      - type: redirect
+        source: /rct-treatment-hyderabad
+        destination: "/root-canal-treatment/"
+      - type: redirect
+        source: /root-canal-specialist-miyapur
+        destination: "/root-canal-treatment/"
+      - type: redirect
+        source: /root-canal-aftercare-tips
+        destination: "/root-canal-treatment/aftercare/"
+      - type: redirect
+        source: /tooth-pain-treatment-hyderabad
+        destination: "/root-canal-treatment/do-i-need-a-root-canal/"
+      - type: redirect
+        source: /tooth-pain-relief
+        destination: "/root-canal-treatment/do-i-need-a-root-canal/"
+      - type: redirect
+        source: /tooth-pain-home-remedy
+        destination: "/root-canal-treatment/do-i-need-a-root-canal/"
+      - type: redirect
+        source: /tooth-infection-treatment
+        destination: "/root-canal-treatment/do-i-need-a-root-canal/"
+      - type: redirect
+        source: /how-to-stop-tooth-pain-at-night
+        destination: "/root-canal-treatment/do-i-need-a-root-canal/"
+      - type: redirect
+        source: /when-to-see-a-dentist-for-tooth-pain
+        destination: "/root-canal-treatment/do-i-need-a-root-canal/"
+      - type: redirect
+        source: /sensitive-teeth-treatment
+        destination: "/root-canal-treatment/do-i-need-a-root-canal/"
+      - type: redirect
+        source: /broken-tooth-treatment
+        destination: "/root-canal-treatment/"
+      - type: redirect
+        source: /wisdom-tooth-pain-relief
+        destination: "/root-canal-treatment/do-i-need-a-root-canal/"
+      - type: redirect
+        source: /invisalign-clear-aligners-hyderabad
+        destination: "/clear-aligners/"
+      - type: redirect
+        source: /clear-aligners-cost-hyderabad
+        destination: "/clear-aligners/cost/"
+      - type: redirect
+        source: /invisalign-provider-miyapur
+        destination: "/clear-aligners/"
+      - type: redirect
+        source: /teeth-straightening-without-braces-hyderabad
+        destination: "/clear-aligners/"
+      - type: redirect
+        source: /invisalign-near-me
+        destination: "/clear-aligners/"
+      - type: redirect
+        source: /aligners-for-crooked-teeth-hyderabad
+        destination: "/clear-aligners/"
+      - type: redirect
+        source: /orthodontist-braces-miyapur
+        destination: "/clear-aligners/aligners-vs-braces/"
+      - type: redirect
+        source: /orthodontist-near-me
+        destination: "/clear-aligners/"
+      - type: redirect
+        source: /braces-cost-india
+        destination: "/clear-aligners/aligners-vs-braces/"
+      - type: redirect
+        source: /ceramic-braces-vs-metal-braces
+        destination: "/clear-aligners/aligners-vs-braces/"
+      - type: redirect
+        source: /invisalign-vs-braces
+        destination: "/clear-aligners/aligners-vs-braces/"
+      - type: redirect
+        source: /gap-between-teeth-treatment
+        destination: "/clear-aligners/"
+      - type: redirect
+        source: /why-are-my-teeth-crooked
+        destination: "/clear-aligners/"
+      - type: redirect
+        source: /dental-bridges-crowns-miyapur
+        destination: "/other-treatments/#bridges"
+      - type: redirect
+        source: /tooth-crown-miyapur
+        destination: "/other-treatments/#bridges"
+      - type: redirect
+        source: /full-mouth-dentures-hyderabad
+        destination: "/other-treatments/#dentures"
+      - type: redirect
+        source: /denture-clinic-near-me
+        destination: "/other-treatments/#dentures"
+      - type: redirect
+        source: /scaling-polishing-teeth-cleaning-miyapur
+        destination: "/other-treatments/#cleaning"
+      - type: redirect
+        source: /yellow-teeth-removal
+        destination: "/other-treatments/#cleaning"
+      - type: redirect
+        source: /bad-breath-treatment
+        destination: "/other-treatments/#cleaning"
+      - type: redirect
+        source: /tooth-filling-cavity-treatment-hyderabad
+        destination: "/other-treatments/#fillings"
+      - type: redirect
+        source: /what-causes-tooth-decay
+        destination: "/other-treatments/#fillings"
+      - type: redirect
+        source: /baby-teeth-cavity-treatment
+        destination: "/other-treatments/#kids"
+      - type: redirect
+        source: /laser-gum-treatment-flap-surgery-miyapur
+        destination: "/other-treatments/#gums"
+      - type: redirect
+        source: /laser-gum-treatment-hyderabad
+        destination: "/other-treatments/#gums"
+      - type: redirect
+        source: /flap-surgery-cost-miyapur
+        destination: "/other-treatments/#gums"
+      - type: redirect
+        source: /bleeding-gums-treatment-near-me
+        destination: "/other-treatments/#gums"
+      - type: redirect
+        source: /gum-bleeding-causes
+        destination: "/other-treatments/#gums"
+      - type: redirect
+        source: /swollen-gums-treatment
+        destination: "/other-treatments/#gums"
+      - type: redirect
+        source: /periodontist-gum-specialist-miyapur
+        destination: "/other-treatments/#gums"
+      - type: redirect
+        source: /molar-tooth-extraction-miyapur
+        destination: "/other-treatments/#extraction"
+      - type: redirect
+        source: /wisdom-tooth-removal
+        destination: "/other-treatments/#extraction"
+      - type: redirect
+        source: /food-to-avoid-after-tooth-extraction
+        destination: "/other-treatments/#extraction"
+      - type: redirect
+        source: /pediatric-dentist-miyapur
+        destination: "/other-treatments/#kids"
+      - type: redirect
+        source: /childrens-dentist-near-me
+        destination: "/other-treatments/#kids"
+      - type: redirect
+        source: /first-dental-visit-what-to-expect
+        destination: "/about/"
+      - type: redirect
+        source: /best-dentist-miyapur
+        destination: "/about/"
+      - type: redirect
+        source: /ag-dental-miyapur
+        destination: "/about/"
+      - type: redirect
+        source: /ag-healthcare-services
+        destination: "/about/"
+      - type: redirect
+        source: /how-to-choose-a-dentist
+        destination: "/about/"
+      - type: redirect
+        source: /all-treatments
+        destination: "/pricing/"
+      - type: redirect
+        source: /dental-checkup-cost
+        destination: "/pricing/"
+      - type: redirect
+        source: /affordable-dental-clinic-miyapur
+        destination: "/pricing/"
+      - type: redirect
+        source: /dental-clinic-emi-payment-plans-miyapur
+        destination: "/pricing/"
+      - type: redirect
+        source: /dental-clinic-open-sunday-miyapur
+        destination: "/contact/"
+      - type: redirect
+        source: /dental-xray-near-me
+        destination: "/other-treatments/"
+      - type: redirect
+        source: /jaw-pain-treatment
+        destination: "/other-treatments/"
+      - type: redirect
+        source: /teeth-grinding-bruxism-treatment
+        destination: "/other-treatments/"
+      - type: redirect
+        source: /mouth-ulcer-treatment
+        destination: "/other-treatments/"
+      - type: redirect
+        source: /tooth-knocked-out-what-to-do
+        destination: "/contact/"
+      - type: redirect
+        source: /dentist-near-me-miyapur
+        destination: "/"
+      - type: redirect
+        source: /dental-clinic-near-me-miyapur
+        destination: "/"
+      - type: redirect
+        source: /dental-clinic-near-icici-bank-miyapur
+        destination: "/contact/"
+      - type: redirect
+        source: /dentist-mayuri-nagar
+        destination: "/"
+      - type: redirect
+        source: /dentist-in-bachupally
+        destination: "/"
+      - type: redirect
+        source: /dentist-in-chandanagar
+        destination: "/"
+      - type: redirect
+        source: /dentist-in-kondapur
+        destination: "/"
+      - type: redirect
+        source: /dentist-in-nizampet
+        destination: "/"
+      - type: redirect
+        source: /dentist-in-kphb
+        destination: "/"

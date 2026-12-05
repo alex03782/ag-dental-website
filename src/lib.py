@@ -40,7 +40,7 @@ ICON = {
  "tooth": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10.5 4 9 3.5 7.5 3.5 5 3.5 3.5 5.5 3.5 8c0 2 .8 3.3 1.3 5 .6 2 .6 7.5 2.7 7.5 2 0 1.5-5 3-6.5h3c1.5 1.5 1 6.5 3 6.5 2.1 0 2.1-5.5 2.7-7.5.5-1.7 1.3-3 1.3-5 0-2.5-1.5-4.5-4-4.5-1.5 0-3 .5-4.5 2z"/></svg>',
 }
 
-LOGO_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1b6ea1"/><path d="M50 22c-9 0-15 6-15 14 0 5 2 9 2 15 0 8 2 20 8 20 5 0 4-13 5-13s0 13 5 13c6 0 8-12 8-20 0-6 2-10 2-15 0-8-6-14-15-14z" fill="#fff"/><path d="M50 22c-9 0-15 6-15 14 0 5 2 9 2 15" fill="none" stroke="#e2622c" stroke-width="5" stroke-linecap="round"/></svg>'
+LOGO_SVG = '<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2cc6c0"/><stop offset=".55" stop-color="#0e9f9a"/><stop offset="1" stop-color="#0b5f6e"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dff6f3"/></linearGradient></defs><rect x="4" y="4" width="112" height="112" rx="34" fill="url(#lgA)"/><rect x="4" y="4" width="112" height="56" rx="34" fill="#fff" opacity=".12"/><path d="M60 26c-11 0-19 7-19 17 0 6 2.5 11 2.5 18 0 10 2.5 25 10 25 6 0 5-16 6.5-16s.5 16 6.5 16c7.5 0 10-15 10-25 0-7 2.5-12 2.5-18 0-10-8-17-19-17z" fill="url(#lgB)"/><path d="M47 50q13 9 26 0" fill="none" stroke="#ff6f59" stroke-width="5" stroke-linecap="round"/><path d="M90 22l2.6 6.4L99 31l-6.4 2.6L90 40l-2.6-6.4L81 31l6.4-2.6z" fill="#ffc857"/></svg>'
 
 # ---------- illustrations ----------
 def implant_svg(idattr=""):
@@ -93,7 +93,7 @@ def avatar_svg(c1, c2):
 def dentist_schema():
     return {
       "@context":"https://schema.org","@type":"Dentist","@id":SITE+"/#clinic","name":"AG Dental","alternateName":"AG Dental Clinic, Miyapur",
-      "parentOrganization":{"@type":"Organization","name":"AG HealthCare Services"},
+      "parentOrganization":{"@type":"Organization","name":"AG Healthcare"},
       "url":SITE+"/","telephone":"+91-98854-36838","email":EMAIL,"image":SITE+"/assets/og.png","logo":SITE+"/favicon.svg",
       "priceRange":"₹999 – ₹2,99,999","currenciesAccepted":"INR","paymentAccepted":"Cash, Credit Card, Debit Card, UPI, EMI",
       "address":{"@type":"PostalAddress","streetAddress":"First Floor, Sriven Grand Mall, C-8, above ICICI Bank, Mayuri Nagar","addressLocality":"Miyapur, Hyderabad","addressRegion":"Telangana","postalCode":"500049","addressCountry":"IN"},
@@ -131,14 +131,14 @@ def head(title, desc, path, schema):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0d2b45">
+<meta name="theme-color" content="#0b3b46">
 <meta name="geo.region" content="IN-TG"><meta name="geo.placename" content="Miyapur, Hyderabad"><meta name="geo.position" content="17.5065;78.3620"><meta name="ICBM" content="17.5065, 78.3620">
 <meta property="og:type" content="website"><meta property="og:site_name" content="AG Dental, Miyapur"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{SITE}/assets/og.png"><meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 {ga}{blocks}
 </head>
 <body>
@@ -155,7 +155,7 @@ def header(active):
             items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
     return f'''<div class="topbar"><div class="wrap"><span class="promo" data-rotate="Dental implants from <b>₹13,500</b> per tooth|Painless root canal from <b>₹3,999</b>, often in one sitting|Certified <b>Invisalign®</b> provider · aligners from <b>₹99,999</b>|EMI available on implants and aligners">Dental implants from <b>₹13,500</b> · Painless root canal from <b>₹3,999</b></span><span><span class="live-status" data-open></span>{HOURS} · <a href="tel:{TEL}">{PHONE}</a></span></div></div>
 <header class="site"><div class="wrap nav">
-<a class="logo" href="/" aria-label="AG Dental home">{LOGO_SVG}<span><b>AG Dental</b><small>Miyapur · Hyderabad</small></span></a>
+<a class="logo" href="/" aria-label="AG Dental home">{LOGO_SVG}<span class="lw"><b><i>AG</i> Dental</b><small>A brand of AG Healthcare</small></span></a>
 <nav aria-label="Main"><ul class="menu">{''.join(items)}<li><a href="/contact/">Contact</a></li></ul></nav>
 <div class="nav-cta"><a class="btn-ico call" href="tel:{TEL}" aria-label="Call AG Dental">{ICON["phone"]}<span>Call</span></a><a class="btn-ico wa" href="{wa("Hi AG Dental, I would like to book an appointment.")}" target="_blank" rel="noopener" aria-label="WhatsApp AG Dental">{ICON["wa"]}<span>WhatsApp</span></a><a class="btn btn-primary btn-sm" href="/contact/">Book a visit</a><button class="burger" aria-label="Open menu" aria-expanded="false"><span></span></button></div>
 </div></header>
@@ -165,17 +165,17 @@ def footer():
     return f'''</main>
 <footer class="site"><div class="wrap">
 <div class="foot-grid">
-<div><a class="logo" href="/" style="color:#fff">{LOGO_SVG}<span><b style="color:#fff">AG Dental</b><small>Miyapur · Hyderabad</small></span></a>
-<p style="margin-top:18px">Dental implants, clear aligners and root canal treatment in Miyapur, with in-house specialists in Endodontics, Orthodontics, Periodontics and Pedodontics. A unit of AG HealthCare Services.</p></div>
+<div><a class="logo" href="/" style="color:#fff">{LOGO_SVG}<span class="lw"><b style="color:#fff"><i>AG</i> Dental</b><small>A brand of AG Healthcare</small></span></a>
+<p style="margin-top:18px">Dental implants, clear aligners and root canal treatment in Miyapur, with in-house specialists in Endodontics, Orthodontics, Periodontics and Pedodontics. AG Dental is a brand of AG Healthcare.</p></div>
 <div><h4>Specialities</h4><ul><li><a href="/dental-implants/">Dental implants</a></li><li><a href="/dental-implants/full-mouth/">Full-mouth implants</a></li><li><a href="/clear-aligners/">Clear aligners & Invisalign</a></li><li><a href="/root-canal-treatment/">Root canal treatment</a></li><li><a href="/other-treatments/">Other treatments</a></li></ul></div>
 <div><h4>Guides & tools</h4><ul><li><a href="/dental-implants/implant-vs-bridge-vs-denture/">Implant vs bridge vs denture</a></li><li><a href="/root-canal-treatment/do-i-need-a-root-canal/">Root canal symptom check</a></li><li><a href="/clear-aligners/aligners-vs-braces/">Aligners vs braces</a></li><li><a href="/pricing/">Prices & cost estimator</a></li><li><a href="/about/">About the clinic</a></li></ul></div>
 <div><h4>Visit</h4><ul><li>{'<br>'.join(ADDRESS_LINES)}</li><li><a href="tel:{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{HOURS}</li></ul></div>
 </div>
-<div class="foot-bottom"><span>© <span data-year>2026</span> AG Dental, Miyapur. A unit of AG HealthCare Services.</span><span>Prices are starting prices; your final quote is confirmed after examination.</span></div>
+<div class="foot-bottom"><span>© <span data-year>2026</span> AG Dental, a brand of AG Healthcare.</span><span>Prices are starting prices; your final quote is confirmed after examination.</span></div>
 </div></footer>
 <div class="mbar"><a class="c" href="tel:{TEL}">{ICON['phone']}Call</a><a class="w" href="{wa("Hi AG Dental, I'd like to book an appointment.")}" target="_blank" rel="noopener">{ICON['wa']}WhatsApp</a><a class="b" href="/contact/">{ICON['cal']}Book visit</a></div>
 <a class="fab" href="{wa("Hi AG Dental, I'd like to book an appointment.")}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{ICON['wa']}</a>
-<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/site.js?v=4" defer></script>
 </body></html>'''
 
 def crumbs(trail):
@@ -254,7 +254,7 @@ def reviews_cta():
 <a class="btn btn-ghost" href="{MAPS_URL}" target="_blank" rel="noopener">See Google reviews</a></div>'''
 
 def cta_band(title="Ready to fix the smile you've been putting off?", text="Book a consultation with our specialists. We'll examine you, take an X-ray if needed, and give you a clear written plan and price before anything starts."):
-    return f'''<section class="section tight"><div class="wrap"><div class="cta-band reveal"><span class="eyebrow" style="color:#ffb38f">Book your visit</span><h2>{title}</h2><p style="max-width:620px">{text}</p>
+    return f'''<section class="section tight"><div class="wrap"><div class="cta-band reveal"><span class="eyebrow" style="color:#ffc7bb">Book your visit</span><h2>{title}</h2><p style="max-width:620px">{text}</p>
 <div class="btn-row"><a class="btn btn-primary" href="/contact/">Book an appointment</a><a class="btn btn-wa" href="{wa("Hi AG Dental, I'd like to book a consultation.")}" target="_blank" rel="noopener">{ICON['wa']} WhatsApp us</a><a class="btn btn-light" href="tel:{TEL}">{ICON['phone'].replace('<svg', '<svg width="18" height="18"')} {PHONE}</a></div></div></div></section>'''
 
 def related(items):

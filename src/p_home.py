@@ -137,7 +137,7 @@ def build():
 </div></section>
 
 <section class="section bg-navy"><div class="wrap">
-<div class="grid-2"><div class="reveal"><span class="eyebrow" style="color:#ffb38f">Why AG Dental</span><h2>Specialists for each treatment, in one clinic</h2>
+<div class="grid-2"><div class="reveal"><span class="eyebrow" style="color:#ffc7bb">Why AG Dental</span><h2>Specialists for each treatment, in one clinic</h2>
 <p>Most neighbourhood clinics have one general dentist doing everything. At AG Dental, root canals are done by an endodontist, aligners and braces by an orthodontist, implants and gum surgery by a periodontist-implantologist, and children are seen by a pedodontist.</p>
 <p>That matters most in exactly the treatments we focus on, where precision decides how long the result lasts.</p></div>
 <div class="stats reveal d1">
@@ -182,7 +182,7 @@ def build():
 {cta_band()}
 
 <section class="section bg-navy" id="visit"><div class="wrap grid-2" style="align-items:stretch">
-<div class="reveal"><span class="eyebrow" style="color:#ffb38f">Visit us</span><h2>Above ICICI Bank, Mayuri Nagar</h2>
+<div class="reveal"><span class="eyebrow" style="color:#ffc7bb">Visit us</span><h2>Above ICICI Bank, Mayuri Nagar</h2>
 <ul class="info-list">
 <li>{ICON['pin']}<span>{'<br>'.join(ADDRESS_LINES)}<br><a href="{MAPS_URL}" target="_blank" rel="noopener">Get directions →</a></span></li>
 <li>{ICON['clock']}<span>{HOURS}</span></li>

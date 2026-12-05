@@ -66,7 +66,7 @@ def build():
     tc = "".join(f'<div class="team-card reveal"><div class="av" style="background:{bg}">{avatar_svg(c, "#fff")}</div><div class="bd"><span class="role">{r}</span><h3 style="margin-top:6px">{s}</h3><p class="muted small" style="margin:0">{d}</p></div></div>' for r, s, d, c, bg in team)
     ab = f'''
 <section class="phero"><div class="wrap narrow reveal"><span class="eyebrow">About AG Dental</span><h1>A specialist clinic for the treatments that <em class="hl">matter most</em></h1>
-<p class="lead">AG Dental is a unit of AG HealthCare Services, in Miyapur, Hyderabad. We built the clinic around one idea: the treatments that are hardest to get right (implants, orthodontics and root canals) should be done by dentists who specialise in them.</p></div></section>
+<p class="lead">AG Dental, a brand of AG Healthcare, is a dental clinic in Miyapur, Hyderabad. We built the clinic around one idea: the treatments that are hardest to get right (implants, orthodontics and root canals) should be done by dentists who specialise in them.</p></div></section>
 <section class="section bg-white"><div class="wrap"><div class="center reveal"><span class="eyebrow">Our in-house team</span><h2>Four specialities under one roof</h2><p class="lead">You'll meet your specialist at your consultation. You won't be passed between clinics.</p></div>
 <div class="grid-4" style="margin-top:36px">{tc}</div></div></section>
 <section class="section"><div class="wrap grid-3">
@@ -77,7 +77,7 @@ def build():
 <section class="section tight"><div class="wrap">{reviews_cta()}</div></section>
 {cta_band()}'''
     page("/about/", "About AG Dental, Miyapur | In-House Dental Specialists",
-         "AG Dental in Miyapur, Hyderabad: a unit of AG HealthCare Services with in-house endodontist, orthodontist, periodontist-implantologist and pedodontist.",
+         "AG Dental in Miyapur, Hyderabad: a brand of AG Healthcare with in-house endodontist, orthodontist, periodontist-implantologist and pedodontist.",
          ab, active="/about/", trail=[("/about/","About")], priority="0.6")
 
     # ---------- contact ----------

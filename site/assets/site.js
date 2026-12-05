@@ -423,3 +423,12 @@
   addEventListener("resize", function(){ track.scrollLeft = slides[cur].offsetLeft - track.offsetLeft; });
   activate(0);
 })();
+
+/* ===== v4: cursor glow ===== */
+(function(){
+  if(!(window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var g = document.createElement("div"); g.className = "glow"; document.body.appendChild(g);
+  var x = innerWidth/2, y = innerHeight/2, cx = x, cy = y;
+  addEventListener("mousemove", function(e){ x = e.clientX; y = e.clientY; }, {passive:true});
+  (function loop(){ cx += (x - cx) * .12; cy += (y - cy) * .12; g.style.transform = "translate(" + cx + "px," + cy + "px)"; requestAnimationFrame(loop); })();
+})();
